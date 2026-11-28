@@ -1,0 +1,6 @@
+.terraform/
+tfplan
+terraform.tfstate
+terraform.tfstate.backup
+service-account-key.json
+.terraform.lock.hcl
