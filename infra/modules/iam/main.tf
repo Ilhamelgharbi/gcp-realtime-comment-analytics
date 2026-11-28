@@ -129,3 +129,20 @@ resource "google_project_iam_member" "composer_service_agent_ext" {
 output "cf_sa_email" {
   value = google_service_account.cf_sa.email
 }
+# Build account used by Cloud Functions deploys (Compute default service account)
+locals {
+  build_roles = [
+    "roles/cloudbuild.builds.builder",
+    "roles/storage.objectViewer",
+    "roles/artifactregistry.writer",
+    "roles/logging.logWriter",
+  ]
+}
+
+resource "google_project_iam_member" "build_sa" {
+  for_each = toset(local.build_roles)
+
+  project = var.project_id
+  role    = each.value
+  member  = "serviceAccount:${data.google_project.current.number}-compute@developer.gserviceaccount.com"
+}

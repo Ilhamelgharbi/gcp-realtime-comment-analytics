@@ -1,0 +1,4 @@
+project_id: "yt-comments-sentiment-7421"
+region: "us-central1"
+cf_sa_email: "cloud-fn-sa@yt-comments-sentiment-7421.iam.gserviceaccount.com"
+bucket: "yt-raw-comments-7421"
