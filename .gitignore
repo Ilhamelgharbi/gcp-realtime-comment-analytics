@@ -4,3 +4,12 @@ terraform.tfstate
 terraform.tfstate.backup
 service-account-key.json
 .terraform.lock.hclapp/config.yaml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+crash.log
+crash.*.log
