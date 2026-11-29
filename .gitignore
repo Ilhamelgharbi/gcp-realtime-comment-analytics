@@ -1,15 +1,23 @@
-.terraform/
-tfplan
-terraform.tfstate
-terraform.tfstate.backup
-service-account-key.json
-.terraform.lock.hclapp/config.yaml
-
 # Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
-*.tfstate.backup
 *.tfplan
 crash.log
 crash.*.log
+
+# Local configuration / secrets
+app/config.yaml
+service-account-key.json
+*.key
+
+# Accidental root-level files
+/-H
+/-d
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.env
